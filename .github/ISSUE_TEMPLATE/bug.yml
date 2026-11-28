@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a reproducible Winix Desktop problem.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the installation/compatibility guides first. Use private security reporting for vulnerabilities.
+        Review screenshots and logs for personal information before sharing.
+  - type: input
+    id: version
+    attributes:
+      label: Version and source/package identity
+      description: Product version and source revision or exact installer SHA-256.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Desktop environment
+      description: Distribution, Plasma/Qt versions, Wayland or X11, installation method and selected adapter if known.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Use generated files and describe the affected desktop/menu surface.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional reviewed evidence
+      description: Minimal non-sensitive output or screenshots; omit personal desktop configuration, credentials and raw profiles.

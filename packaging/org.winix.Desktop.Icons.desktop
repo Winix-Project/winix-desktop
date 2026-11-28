@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Winix Desktop Setup
+Comment=Enable Winix Desktop once and create its initial shortcuts
+Exec=winix-desktop --initialize
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=1

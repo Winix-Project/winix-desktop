@@ -1,0 +1,358 @@
+#!/usr/bin/python3
+"""Per-user activation for the independent Winix Desktop Plasma plugin."""
+import argparse
+import fcntl
+import functools
+import hashlib
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+import uuid
+
+PLUGIN = "org.winix.desktop.contextmenu"
+CONFIG = "plasma-org.kde.plasma.desktop-appletsrc"
+KEY = "RightButton;NoModifier"
+STATE = Path(os.environ.get("XDG_STATE_HOME", str(Path.home() / ".local/state"))) / "winixdesktop/integration.json"
+ICON_STATE = STATE.with_name("desktop-icons.json")
+
+def icon_state_lock(function):
+    @functools.wraps(function)
+    def locked(*args, **kwargs):
+        ICON_STATE.parent.mkdir(parents=True, exist_ok=True)
+        with ICON_STATE.with_suffix(".lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return function(*args, **kwargs)
+    return locked
+
+def read_icon_state():
+    return json.loads(ICON_STATE.read_text()) if ICON_STATE.exists() else {}
+
+def save_icon_state(state):
+    ICON_STATE.parent.mkdir(parents=True, exist_ok=True)
+    temporary = ICON_STATE.with_suffix(".new")
+    temporary.write_text(json.dumps(state, indent=2) + "\n")
+    temporary.replace(ICON_STATE)
+
+def desktop_string(value):
+    return str(value).replace("\\", "\\\\").replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
+
+def desktop_exec(value):
+    # Exec has argument quoting on top of Desktop Entry string escaping.
+    value = str(value).replace("%", "%%")
+    for character in ("\\", '"', "`", "$"):
+        value = value.replace(character, "\\" + character)
+    return desktop_string('"' + value + '"')
+
+def desktop_artwork():
+    data = Path(os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local/share")))
+    prefixes = [data, Path(__file__).resolve().parent.parent / "share"]
+    prefixes += [Path(p) for p in os.environ.get("XDG_DATA_DIRS", "/usr/local/share:/usr/share").split(":") if p]
+    for prefix in prefixes:
+        artwork = prefix / "winixdesktop/desktop-icons"
+        if all((artwork / (name + ".svg")).is_file() for name in ("this-pc", "home", "trash-empty", "trash-full", "settings")):
+            return artwork
+    raise ValueError("Install the bundled Winix Desktop artwork before creating desktop icons.")
+
+def desktop_directory():
+    # Read the XDG quoted assignment without running it as a shell script.
+    config = Path(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config"))) / "user-dirs.dirs"
+    if config.exists():
+        for line in config.read_text().splitlines():
+            key, separator, value = line.partition("=")
+            if separator and key.strip() == "XDG_DESKTOP_DIR":
+                values = shlex.split(value, comments=True)
+                if len(values) != 1:
+                    raise ValueError("Invalid XDG desktop directory assignment.")
+                # shlex retains shell escapes for dollar/backtick inside quotes.
+                value = values[0].replace("\\$", "$").replace("\\`", "`")
+                if value == "$HOME" or value.startswith("$HOME/"):
+                    value = str(Path.home()) + value[len("$HOME"):]
+                return Path(value)
+    return Path.home() / "Desktop"
+
+def request_desktop_icon_layout(state):
+    directory = desktop_directory()
+    if not directory.is_absolute() or directory.resolve() == Path.home().resolve():
+        return
+    common = ["kwriteconfig6", "--file", "winixdesktoprc", "--group", "DesktopLayout"]
+    subprocess.run([*common, "--key", "Directory", directory.as_uri()], check=True)
+    subprocess.run([*common, "--notify", "--key", "Request", str(uuid.uuid4())], check=True)
+    state["layout_requested"] = True
+    save_icon_state(state)
+
+@icon_state_lock
+def arrange_desktop_icons():
+    request_desktop_icon_layout(read_icon_state())
+    print("Desktop icon column requested; applied when Winix Desktop is active.")
+
+def upgrade_trash_icon(state):
+    """Upgrade only an unchanged, managed Trash link; keep later user edits."""
+    for item in state.get("files", []):
+        path = Path(item["path"])
+        if path.name != "org.winix.Desktop.Trash.desktop" or path.is_symlink() or not path.is_file():
+            continue
+        original = path.read_bytes()
+        if hashlib.sha256(original).hexdigest() != item["sha256"]:
+            continue
+        artwork = desktop_artwork()
+        lines = original.decode("utf-8").splitlines()
+        lines = [line for line in lines if not line.startswith("EmptyIcon=")]
+        for index, line in enumerate(lines):
+            if line.startswith("Icon="):
+                lines[index:index + 1] = ["Icon=" + desktop_string(artwork / "trash-full.svg"),
+                                          "EmptyIcon=" + desktop_string(artwork / "trash-empty.svg")]
+                break
+        updated = ("\n".join(lines) + "\n").encode("utf-8")
+        if updated == original:
+            continue
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=path.parent, prefix="." + path.name + ".", delete=False) as file:
+                temporary = Path(file.name)
+                file.write(updated)
+            temporary.chmod(path.stat().st_mode & 0o777)
+            temporary.replace(path)
+        finally:
+            if temporary:
+                temporary.unlink(missing_ok=True)
+        item["sha256"] = hashlib.sha256(updated).hexdigest()
+        save_icon_state(state)
+
+@icon_state_lock
+def setup_desktop_icons(first_login=False):
+    state = read_icon_state()
+    # A login or repeated enable must not restore icons the user deleted/renamed.
+    if state.get("initialized") or (first_login and state.get("disabled")):
+        if state.get("initialized"):
+            upgrade_trash_icon(state)
+        if state.get("initialized") and not state.get("layout_requested"):
+            request_desktop_icon_layout(state)
+        return
+    directory = desktop_directory()
+    if not directory.is_absolute() or directory.resolve() == Path.home().resolve():
+        print("Desktop icons skipped: the XDG desktop directory is disabled.")
+        return
+    artwork = desktop_artwork()
+    directory.mkdir(parents=True, exist_ok=True)
+    command = "/usr/bin/python3 " + desktop_exec(Path(__file__).resolve())
+    entries = [
+        ("ThisPC", "This PC", "هذا الكمبيوتر", "this-pc", "Type=Application\nExec=" + command + " --open-this-pc\nTerminal=false\n"),
+        ("Home", "Home folder", "المجلد الشخصي", "home", "Type=Link\nURL=" + desktop_string(Path.home().as_uri()) + "\n"),
+        ("Trash", "Recycle Bin", "سلة المهملات", "trash-full", "EmptyIcon=" + desktop_string(artwork / "trash-empty.svg") + "\nType=Link\nURL=trash:/\n"),
+        ("Settings", "Settings", "الإعدادات", "settings", "Type=Application\nExec=systemsettings\nTerminal=false\n"),
+    ]
+    files = state.get("files", [])
+    # Save each successful creation so a later failure can be retried/removed.
+    for identity, name, arabic, icon, action in entries:
+        path = directory / ("org.winix.Desktop." + identity + ".desktop")
+        content = ("[Desktop Entry]\nVersion=1.0\nName=" + name + "\nName[ar]=" + arabic +
+                   "\nIcon=" + desktop_string(artwork / (icon + ".svg")) + "\n" + action)
+        try:
+            with path.open("x", encoding="utf-8") as file:
+                file.write(content)
+            path.chmod(0o755)
+        except FileExistsError:
+            continue  # Existing files and symlinks always belong to the user.
+        files.append({"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+        save_icon_state({"files": files})
+    request_desktop_icon_layout({"initialized": True, "files": files})
+    print("Winix Desktop icons are ready.")
+
+@icon_state_lock
+def remove_desktop_icons():
+    subprocess.run(["kwriteconfig6", "--file", "winixdesktoprc", "--group", "DesktopLayout",
+                    "--notify", "--key", "Request", "--delete"], check=True)
+    retained = []
+    for item in read_icon_state().get("files", []):
+        path = Path(item["path"])
+        if not path.exists() and not path.is_symlink():
+            continue
+        if not path.is_symlink() and path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]:
+            path.unlink()
+        else:
+            retained.append(item)
+    save_icon_state({"disabled": True, "files": retained})
+    print("Generated desktop icons removed; user-modified items preserved.")
+
+def open_this_pc():
+    explorer = shutil.which("winix-explorer")
+    if explorer:
+        subprocess.run([explorer, "thispc:/"], check=True)
+    else:
+        # Keep Desktop independently usable when the optional Explorer is absent.
+        subprocess.run(["xdg-open", "/"], check=True)
+
+def run(*args):
+    return subprocess.check_output(args, text=True).strip()
+
+def current():
+    return run("kreadconfig6", "--file", CONFIG, "--group", "ActionPlugins", "--group", "0", "--key", KEY, "--default", "org.kde.contextmenu")
+
+def runtime_report():
+    helper = Path(os.environ.get("WINIX_DESKTOP_RUNTIME", str(Path(__file__).resolve().with_name("winix-desktop-runtime"))))
+    if not helper.is_file():
+        raise ValueError("Install winix-desktop-runtime beside the activation command first.")
+    result = subprocess.run([str(helper), "--check"], capture_output=True, text=True, timeout=20)
+    try:
+        report = json.loads(result.stdout)
+    except ValueError as error:
+        raise ValueError("Could not inspect the Winix Desktop plugin: " + result.stderr.strip()) from error
+    if not isinstance(report, dict) or not isinstance(report.get("loadable"), bool):
+        raise ValueError("Invalid runtime compatibility report.")
+    if result.returncode and report["loadable"]:
+        raise ValueError("The runtime compatibility process failed after loading the plugin.")
+    return report
+
+def restart_available():
+    if not shutil.which("systemctl"):
+        return False
+    result = subprocess.run(["systemctl", "--user", "show", "plasma-plasmashell.service",
+                             "--property=LoadState", "--value"], capture_output=True, text=True, timeout=10)
+    if result.returncode != 0 or result.stdout.strip() != "loaded":
+        return False
+    return subprocess.run(["systemctl", "--user", "is-active", "--quiet", "plasma-plasmashell.service"],
+                          capture_output=True, timeout=10).returncode == 0
+
+def check_runtime():
+    report = runtime_report()
+    missing = [name for name in ("kreadconfig6", "kwriteconfig6", "xdg-open", "systemsettings") if not shutil.which(name)]
+    report.update(missing_commands=missing, restart_available=restart_available())
+    report["ready"] = report["loadable"] and not missing
+    print(json.dumps(report, indent=2))
+    return report["ready"]
+
+def activation_lock(function):
+    @functools.wraps(function)
+    def locked(*args, **kwargs):
+        STATE.parent.mkdir(parents=True, exist_ok=True)
+        with STATE.with_suffix(".lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return function(*args, **kwargs)
+    return locked
+
+def save_activation_state(state):
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    temporary = STATE.with_suffix(".new")
+    temporary.write_text(json.dumps(state, indent=2) + "\n")
+    temporary.replace(STATE)
+
+@activation_lock
+def initialize(restart=True):
+    # Existing installations keep their actual selection, including disabled.
+    # Once initialized, login/reinstallation must never override a later choice.
+    if STATE.exists() or ICON_STATE.exists():
+        if not STATE.exists():
+            save_activation_state({"initialized": True})
+        setup_desktop_icons(first_login=True)
+    else:
+        change_locked(True, restart)
+
+def settings(restart=True):
+    executable = Path(__file__).resolve().with_name("winix-desktop-settings")
+    if not executable.is_file():
+        found = shutil.which("winix-desktop-settings")
+        if not found:
+            raise ValueError("Install the Winix Desktop settings application first.")
+        executable = Path(found)
+    arguments = [str(executable), "--command", str(Path(__file__).resolve())]
+    if not restart:
+        arguments.append("--no-restart")
+    subprocess.run(arguments, check=True)
+
+@activation_lock
+def change(enable, restart=True):
+    change_locked(enable, restart)
+
+def change_locked(enable, restart=True):
+    before = current()
+    if enable:
+        report = runtime_report()
+        if not report["loadable"]:
+            raise ValueError(report.get("error", "The installed plugin cannot be loaded by this Qt/Plasma runtime."))
+        if before == PLUGIN:
+            setup_desktop_icons()
+            if not STATE.exists():
+                save_activation_state({"initialized": True})
+            print("Winix Desktop is already enabled.")
+            return
+        target = PLUGIN
+    else:
+        if before != PLUGIN:
+            save_activation_state({"initialized": True})
+            print("Winix Desktop is already disabled; the current selection was preserved.")
+            return
+        target = json.loads(STATE.read_text()).get("previous", "org.kde.contextmenu") if STATE.exists() else "org.kde.contextmenu"
+        if target == PLUGIN:
+            target = "org.kde.contextmenu"
+    if restart and not restart_available():
+        raise ValueError("The Plasma user service is unavailable. Apply from a running Plasma session, or use --no-restart to apply at the next login.")
+    common = ["kwriteconfig6", "--file", CONFIG, "--group", "ActionPlugins", "--group", "0", "--key", KEY]
+    previous_value = run("kreadconfig6", "--file", CONFIG, "--group", "ActionPlugins", "--group", "0", "--key", KEY)
+    try:
+        subprocess.run([*common, target], check=True)
+        if restart:
+            subprocess.run(["systemctl", "--user", "restart", "plasma-plasmashell.service"], check=True, timeout=45)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+        restore = [*common, previous_value] if previous_value else [*common, "--delete"]
+        subprocess.run(restore, check=True)
+        # A restart may have stopped the shell before failing. Try the old choice once.
+        if restart:
+            try:
+                subprocess.run(["systemctl", "--user", "start", "plasma-plasmashell.service"], check=False,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+        raise ValueError("Could not apply the desktop menu; the previous configured menu was restored.") from error
+    save_activation_state({"initialized": True, "previous": before} if enable else {"initialized": True})
+    if enable:
+        setup_desktop_icons()
+    print("Winix Desktop enabled." if enable else "Previous desktop menu restored.")
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--enable", action="store_true")
+    group.add_argument("--disable", action="store_true")
+    group.add_argument("--status", action="store_true")
+    group.add_argument("--check", action="store_true", help="report Qt/Plasma plugin compatibility and missing commands without changing settings")
+    group.add_argument("--settings", action="store_true")
+    group.add_argument("--initialize", action="store_true", help="enable on first installation; preserve later choices")
+    group.add_argument("--setup-desktop-icons", action="store_true", help="create the four initial desktop icons once")
+    group.add_argument("--remove-desktop-icons", action="store_true", help="remove unchanged generated icons and skip login setup")
+    group.add_argument("--open-this-pc", action="store_true", help="open This PC in Explorer, or the filesystem without Explorer")
+    group.add_argument("--arrange-desktop-icons", action="store_true", help="restore the initial left-hand desktop icon column")
+    parser.add_argument("--first-login", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--no-restart", action="store_true", help="apply on next Plasma start")
+    args = parser.parse_args()
+    if args.check:
+        if not check_runtime():
+            raise SystemExit(1)
+    elif args.setup_desktop_icons:
+        setup_desktop_icons(args.first_login)
+    elif args.remove_desktop_icons:
+        remove_desktop_icons()
+    elif args.open_this_pc:
+        open_this_pc()
+    elif args.arrange_desktop_icons:
+        arrange_desktop_icons()
+    elif args.status:
+        selected = current()
+        print(json.dumps({"enabled": selected == PLUGIN, "plugin": selected}, indent=2))
+    elif args.initialize:
+        initialize(not args.no_restart)
+    elif args.enable or args.disable:
+        change(args.enable, not args.no_restart)
+    else:
+        settings(not args.no_restart)
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired, ValueError) as error:
+        print(f"Winix Desktop: {error}", file=sys.stderr)
+        sys.exit(1)

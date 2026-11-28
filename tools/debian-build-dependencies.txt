@@ -1,0 +1,24 @@
+# Shared Debian/Ubuntu build and offscreen-test requirements.
+build-essential
+cmake
+extra-cmake-modules
+qt6-base-dev
+qt6-declarative-dev
+libplasma-dev
+libkf6config-dev
+libkf6kio-dev
+libkf6service-dev
+libkf6i18n-dev
+libkf6windowsystem-dev
+libkf6guiaddons-dev
+libqt6svg6
+qt6-svg-plugins
+dpkg-dev
+python3
+desktop-file-utils
+libglib2.0-bin
+libkf6config-bin
+qdbus-qt6
+xdg-utils
+systemsettings
+dbus-daemon

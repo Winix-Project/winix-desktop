@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "reviewed_local": "2026-11-28T19:48:24.745805+01:00",
+  "status": "Prepared locally for founder review; no project export or publication",
+  "product": {
+    "name": "Winix Desktop",
+    "version": "0.1.0",
+    "channel": "Beta",
+    "package": "winix-desktop"
+  },
+  "scope": [
+    "User-focused README, feature guide and three supplied screenshots",
+    "Maintained docs, development history and current package-validation summary",
+    "Public-source inventory/checker/export tool and GitHub source-only workflow/templates"
+  ],
+  "checks": {
+    "publication_tests": {
+      "passed": 15,
+      "failed": 0,
+      "command": "python3 -B -m unittest discover -s tests -p 'test_publication.py' -v"
+    },
+    "source_check": {
+      "files_checked": 145,
+      "markdown_links_checked": 65,
+      "errors": 0
+    },
+    "appstream": {
+      "exit": 0,
+      "pedantic_hints": 1
+    },
+    "desktop_entries": {
+      "exit": 0
+    },
+    "workflow_lint": {
+      "tool": "actionlint",
+      "version": "1.7.12",
+      "exit": 0
+    },
+    "python_sources_parsed": 28,
+    "screenshots": 3,
+    "template_inputs_unchanged": 3,
+    "reviewed_embedded_svg_inputs": 1,
+    "existing_final_installer_hashes_verified": 2,
+    "existing_installed_states_cross_checked": 10,
+    "existing_native_suites_passed": 80,
+    "existing_lifecycle_cases_cross_checked": 2,
+    "native_source_id_unchanged": "5a67f91fcb3065b63b07a0e009b8ff65afda4ff6469a17cdf5269fcebc0eeb31",
+    "protected_original_inputs_unchanged": 109,
+    "canonical_readme_paragraphs_match": true,
+    "screenshot_sources_unchanged": true,
+    "local_gallery_visually_inspected_widths": [
+      1200,
+      420
+    ],
+    "git_index_unchanged": true
+  },
+  "limits": [
+    "No application compilation, native test rerun, new package build or host installation in this preparation.",
+    "Installed/native/lifecycle results belong to the exact pre-existing final installer hashes; their receipts were cross-checked here.",
+    "Private native interaction tests use a diagnostics-enabled build of matching native source identity; release payload verification is separate.",
+    "X11, physical multi-monitor and other desktop/CPU acceptance are not expanded by this review.",
+    "Screenshot labels and wallpaper remain as supplied; no anonymization is claimed.",
+    "Exporter tests use an isolated synthetic project, not this checkout."
+  ],
+  "exported": false,
+  "uploaded": false,
+  "committed": false,
+  "remote_changed": false,
+  "evidence": "work/qa-github-preparation-20261128/",
+  "followups": [
+    {
+      "reviewed_local": "2026-11-28T20:07:22.059597+01:00",
+      "scope": "Explicitly authorized local publication candidates; remote publication remains prohibited",
+      "clean_candidate_python_tests_passed": 15,
+      "failed": 0,
+      "staged_blob_hashes_match_reviewed_source": true,
+      "original_development_index_unchanged": true,
+      "local_git_candidate_prepared": true,
+      "publication": "not performed",
+      "native_tests_rerun": false,
+      "packages_rebuilt": false
+    }
+  ]
+}

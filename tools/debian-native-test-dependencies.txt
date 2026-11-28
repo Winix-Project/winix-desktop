@@ -1,0 +1,10 @@
+# Additional packages for isolated native Plasma/Wayland checks on Debian/Ubuntu.
+plasma-desktop
+plasma-workspace
+kwin-wayland
+qt6-wayland
+libwayland-dev
+libwayland-bin
+fonts-dejavu-core
+breeze
+breeze-icon-theme

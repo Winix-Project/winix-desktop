@@ -1,0 +1,19 @@
+{
+  "KPlugin": {
+    "Name": "Winix Desktop",
+    "Description": "Winix desktop menus and integration for KDE Plasma 6",
+    "Icon": "preferences-desktop",
+    "Version": "0.1.0",
+    "License": "GPL-3.0",
+    "Authors": [
+      {
+        "Name": "JokanderX",
+        "Email": "abrt2551@gmail.com"
+      }
+    ],
+    "Website": "https://github.com/Winix-Project",
+    "BugReportUrl": "https://github.com/Winix-Project/winix-desktop/issues"
+  },
+  "X-Plasma-HasConfigurationInterface": false,
+  "X-Winix-ReleaseChannel": "Beta"
+}

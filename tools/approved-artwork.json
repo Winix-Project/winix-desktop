@@ -1,0 +1,21 @@
+{
+  "review": "Three founder-supplied screenshots were visually reviewed; the three unchanged blank template digests are independently pinned in the checker and documented in provenance.",
+  "readme_screenshots": {
+    "docs/images/screenshots/winix-desktop-overview.jpg": "a383c45691c72e1e86fad3b02257ef475fa2bdfe1480f918604c299c11acb835",
+    "docs/images/screenshots/winix-desktop-view-menu.jpg": "41bbefe5ac4ad87fe95273fc8d7d3376137aa682e49c0661c86683b1cce492ef",
+    "docs/images/screenshots/winix-desktop-new-menu.jpg": "f5ad4d30e53bb3ab5bb989dd2fded7225fe2bc957454a124d754cb6951e48361"
+  },
+  "readme_screenshot_review": {
+    "reviewed_local": "2026-11-28T19:41:55.197151+01:00",
+    "scope": "The three exact founder-supplied Winix Desktop captures.",
+    "privacy": "No readable credential values observed. Visible desktop labels and wallpaper remain as supplied; no anonymization is claimed.",
+    "metadata": "Only standard JFIF/ICC/Adobe JPEG metadata accepted; EXIF/XMP/IPTC/comments rejected.",
+    "processing": "Byte-identical copies; no image generation, redaction, rescaling or cropping."
+  },
+  "embedded_artwork_review": {
+    "asset": "resources/icons/application-x-desktop.svg",
+    "sha256": "d82ab0492270e9d1f29276784f9a5c976abb6a2ea15dfabbdfb53611db7897c6",
+    "scope": "Two embedded PNG shadow/gradient assets visually inspected; exact upstream provenance and source bytes retained.",
+    "policy": "Only this exact attributed SVG is accepted with embedded images; scripts, foreignObject and unknown embedded artwork remain rejected."
+  }
+}

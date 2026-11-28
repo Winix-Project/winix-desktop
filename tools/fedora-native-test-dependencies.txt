@@ -1,0 +1,12 @@
+# Dedicated native Wayland QA only; fake input is never installed in the product.
+plasma-desktop
+plasma-workspace
+plasma-systemsettings
+xdg-utils
+qt6-qtsvg
+qt6-qttools
+kwin-wayland
+wayland-devel
+gcc
+dbus-daemon
+cmake

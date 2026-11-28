@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.svg text eol=lf
+*.png binary
+*.jpg binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+/work export-ignore
+/qa export-ignore
+/dist export-ignore
+/build* export-ignore
+/install* export-ignore
+/docs/evidence export-ignore
+/README.old.md export-ignore

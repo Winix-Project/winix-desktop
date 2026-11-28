@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.winix.Desktop</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Winix Desktop</name>
+  <developer id="org.winix">
+    <name>JokanderX</name>
+  </developer>
+  <pkgname>winix-desktop</pkgname>
+  <summary>Winix desktop menus and integration for KDE Plasma 6</summary>
+  <description>
+    <p>Winix Desktop provides native desktop menus with a bundled Winix appearance, desktop icons and document templates for KDE Plasma 6.</p>
+    <p>Compatible native Plasma integration components are included and selected automatically.</p>
+  </description>
+  <launchable type="desktop-id">org.winix.Desktop.desktop</launchable>
+  <releases>
+    <release version="0.1.0" date="2026-11-28" type="development">
+      <description>
+        <p>First public 0.1.0 Beta release.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1" />
+  <url type="homepage">https://github.com/Winix-Project</url>
+  <url type="vcs-browser">https://github.com/Winix-Project/winix-desktop</url>
+  <url type="bugtracker">https://github.com/Winix-Project/winix-desktop/issues</url>
+  <update_contact>abrt2551@gmail.com</update_contact>
+</component>

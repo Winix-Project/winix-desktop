@@ -1,0 +1,20 @@
+# Native SDK build and offscreen test tools; not product runtime requirements.
+gcc-c++
+cmake
+make
+extra-cmake-modules
+binutils
+rpm-build
+redhat-rpm-config
+python3
+dbus-daemon
+libplasma-devel
+kf6-kcoreaddons-devel
+kf6-kconfig-devel
+kf6-ki18n-devel
+kf6-kio-devel
+kf6-kservice-devel
+kf6-kwindowsystem-devel
+kf6-kguiaddons-devel
+qt6-qtbase-devel
+qt6-qtdeclarative-devel

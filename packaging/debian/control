@@ -1,0 +1,18 @@
+Source: winix-desktop
+Section: kde
+Priority: optional
+Maintainer: JokanderX <abrt2551@gmail.com>
+Build-Depends: cmake, g++, extra-cmake-modules, qt6-base-dev, qt6-declarative-dev, libqt6svg6, qt6-svg-plugins, libplasma-dev, libkf6config-dev, libkf6kio-dev, libkf6service-dev, libkf6i18n-dev, libkf6windowsystem-dev, libkf6guiaddons-dev
+Homepage: https://github.com/Winix-Project
+Vcs-Git: https://github.com/Winix-Project/winix-desktop.git
+Vcs-Browser: https://github.com/Winix-Project/winix-desktop
+Standards-Version: 4.7.0
+
+Package: winix-desktop
+Architecture: any
+Description: Winix desktop menus and integration for KDE Plasma 6
+ Winix Desktop provides native desktop menus with a bundled Winix appearance,
+ desktop icons and document templates for KDE Plasma 6.
+ .
+ Compatible native Plasma integration components are included and selected
+ automatically.

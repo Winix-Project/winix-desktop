@@ -1,0 +1,82 @@
+{
+  "folder.svg": {
+    "source": "Win11 icon theme installed snapshot: places/scalable/folder.svg",
+    "sha256": "46002c2333bfd07d7f3156cebc9aa6fe1de08f20c1c1c152b1ba7e6204a3289b"
+  },
+  "text-plain.svg": {
+    "source": "Win11 icon theme installed snapshot: mimes/scalable/text-plain.svg",
+    "sha256": "0fc01d196bb1afca1bb8b84f0df476868236bce4ae048ee0094f3e447c6c0d2e"
+  },
+  "text-x-generic.svg": {
+    "source": "Win11 icon theme installed snapshot: mimes/scalable/text-x-generic.svg",
+    "sha256": "0fc01d196bb1afca1bb8b84f0df476868236bce4ae048ee0094f3e447c6c0d2e"
+  },
+  "inode-symlink.svg": {
+    "source": "Win11 icon theme installed snapshot: mimes/scalable/inode-symlink.svg",
+    "sha256": "b65219a7304aeaf4c3f471cfa56d710b02b52fa8e863412384b2372872b62714"
+  },
+  "application-x-desktop.svg": {
+    "source": "Win11 icon theme installed snapshot: mimes/scalable/application-x-desktop.svg",
+    "sha256": "d82ab0492270e9d1f29276784f9a5c976abb6a2ea15dfabbdfb53611db7897c6"
+  },
+  "emblem-symbolic-link.svg": {
+    "source": "Win11 icon theme installed snapshot: emblems/22/emblem-symbolic-link.svg",
+    "sha256": "c23067c1e04f0181a8c68a3a6fc5a4de7200de00663c04514616592e7d9f2658"
+  },
+  "application-x-executable.svg": {
+    "source": "Win11 icon theme installed snapshot: mimes/scalable/application-x-executable.svg",
+    "sha256": "242ef689986d0bed6e9daeadc05acae24fa3c6278f05a4854d08202c756ec98b"
+  },
+  "application-vnd.ms-excel.svg": {
+    "source": "Winix Explorer context-menu/src/icons/application-vnd.ms-excel.svg",
+    "sha256": "6dde1f8cdbda854076d86f0988f67d9ea5bdf2f7a2c87dc44d81cd469ed0aef1"
+  },
+  "application-vnd.ms-powerpoint.svg": {
+    "source": "Winix Explorer context-menu/src/icons/application-vnd.ms-powerpoint.svg",
+    "sha256": "48698ded1f3b43e4d7a5e08f632ccdf2848ffdb617a5b8c9f0810f4328681670"
+  },
+  "application-vnd.ms-word.svg": {
+    "source": "Winix Explorer context-menu/src/icons/application-vnd.ms-word.svg",
+    "sha256": "c04d89eee5cfa1c82da2ce61d36dee4478af7d45bd8a0516f04c1bcf71e54820"
+  },
+  "none.svg": {
+    "source": "Win11 icon theme installed snapshot: mimes/scalable/none.svg",
+    "sha256": "1500d7ae5c4366a05b70b067d6469a36bd48a205667854a788451250237c2112"
+  },
+  "system-run.svg": {
+    "source": "Win11 icon theme installed snapshot: actions/32/system-run.svg",
+    "sha256": "f04cd69d32c85cc75bc9a13901068b35756c06b5ff7c9a058f2cc6a1d0865760"
+  },
+  "../desktop-icons/this-pc.svg": {
+    "source": "Winix Explorer changes/additions/assets/icons/places/This-PC.svg; Win11 apps/22/applications-system-symbolic.svg",
+    "license": "GPL-3.0",
+    "sha256": "6c1beef040109f4e6f2d681b9068e52393a90aa92043104ab8b06e3fc7ef3f56"
+  },
+  "../desktop-icons/home.svg": {
+    "source": "Winix Explorer changes/additions/assets/icons/places/Home.svg; Win11 places/scalable/user-identity.svg",
+    "license": "GPL-3.0",
+    "sha256": "d15648c4c5efca6ddb4de8b0ccdcba1ca2bf41b5d19d41622ac6c40d1d88b2dd"
+  },
+  "../desktop-icons/trash.svg": {
+    "source": "Winix Explorer changes/additions/assets/icons/places/RecycleBin-empty.svg; Win11 places/scalable/user-trash.svg",
+    "license": "GPL-3.0",
+    "sha256": "90968ed15dc218266026b6ac5b392891c2e3d15502be63c4c3729d77a838c23b"
+  },
+  "../desktop-icons/settings.svg": {
+    "source": "Win11 installed theme snapshot: apps/scalable/preferences-system.svg",
+    "license": "GPL-3.0",
+    "sha256": "25cad230b985f706b8bbda83661a5bca42bc9a6e37d36ef897a7ede6a20fc43a"
+  },
+  "../desktop-icons/trash-empty.svg": {
+    "source": "Winix Explorer changes/additions/assets/icons/places/RecycleBin-empty.svg; Win11 src/places/scalable/user-trash.svg",
+    "upstream_revision": "a5b460a407da143b32f19a503d7fcebb3edf2371",
+    "license": "GPL-3.0",
+    "sha256": "90968ed15dc218266026b6ac5b392891c2e3d15502be63c4c3729d77a838c23b"
+  },
+  "../desktop-icons/trash-full.svg": {
+    "source": "Winix Explorer changes/additions/assets/icons/places/RecycleBin-full.svg; Win11 src/places/scalable/user-trash-full.svg",
+    "upstream_revision": "a5b460a407da143b32f19a503d7fcebb3edf2371",
+    "license": "GPL-3.0",
+    "sha256": "c87aa9ad91db160001c5dbc4fecb7f41370bdb78c2edb1a0e7b12afa53093239"
+  }
+}

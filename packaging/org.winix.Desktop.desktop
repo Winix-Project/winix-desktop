@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Winix Desktop
+Comment=Enable or disable the Winix desktop context menu
+Name[ar]=سطح مكتب Winix
+Comment[ar]=تفعيل سطح مكتب Winix أو تعطيله
+Exec=winix-desktop --settings
+Icon=preferences-desktop
+Terminal=false
+Categories=Settings;DesktopSettings;

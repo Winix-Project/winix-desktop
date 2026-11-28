@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private security report
+    url: mailto:abrt2551@gmail.com
+    about: Contact JokanderX before sharing sensitive vulnerability details.
