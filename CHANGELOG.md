@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 Beta — Unreleased
+## 0.1.0 Beta — 2026-11-29
 
 First public Beta under the **winix-desktop** package and launch command, with JokanderX identity/contact and shared canonical DEB/RPM descriptions.
 
@@ -13,6 +13,6 @@ First public Beta under the **winix-desktop** package and launch command, with J
 - One DEB and one RPM with automatically selected prebuilt native Plasma adapters.
 - Public-source guards, reviewed screenshots, contributor/security guidance and source/documentation CI.
 
-The [2026-11-28 validation](docs/release-validation-20261128.md) records the exact locally accepted installer hashes and exercised states. Local validation does not imply remote publication.
+The [2026-11-28 validation](docs/release-validation-20261128.md) records the exact locally accepted installer hashes and exercised states. The public Beta is listed under [v0.1.0-beta](https://github.com/Winix-Project/winix-desktop/releases/tag/v0.1.0-beta); dated validation still belongs to its exact installer hashes.
 
 Earlier version labels in the [development history](docs/development-log.md) and [provenance](docs/provenance.md) describe engineering milestones. Actual older binary names, versions and hashes remain historical evidence.
