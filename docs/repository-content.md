@@ -10,12 +10,13 @@ This policy prepares the `Winix-Project/winix-desktop` source for local founder 
 | `CMakeLists.txt`, `src/`, `resources/` | Independent plugin, core, adapters, templates and attributed artwork |
 | `tools/`, `tests/`, `packaging/` | Build, activation, isolated verification and packaging recipes |
 | `docs/` | Maintained guidance, English development history, reviewed validation summaries and screenshots |
-| `.github/`, `.gitignore`, `.gitattributes`, `AGENTS.md`, `LICENSE` | Source CI/templates, file policy and retained license |
+| `.github/`, `.gitignore`, `.gitattributes`, `LICENSE` | Source CI/templates, file policy and retained license |
 
 Three supplied screenshots are approved by exact digest. The three existing Office templates are separately pinned binary source resources; arbitrary documents and captures are not public inputs.
 
 ## Local-only material
 
+- `AGENTS.md`, `AGENTS.override.md` and case variants at any depth: local agent instructions.
 - `work/`, `qa/`, `dist/`, build/install directories, SDKs, staged payloads and compiler output.
 - VM disks, installation images, local environments, desktop profiles, user configuration and generated documents.
 - Raw logs/captures/receipts, credentials, private keys and editor caches.
@@ -41,3 +42,5 @@ When the founder explicitly requests local publication preparation, `tools/prepa
 Distribute exact installers with complete corresponding project/native source, build recipes, notices, hashes and reviewed validation. Keep raw private QA data local. The [current Beta receipt](release-validation-20261128.md) identifies the tested installer bytes; later documentation updates do not change or recertify them.
 
 Historical reports retain actual artifact versions and hashes. Dated pending statements describe their earlier stage; current status is stated separately.
+
+Agent instruction files remain in local working directories after being removed from the public index. Ignore rules, export-ignore attributes and the independent name-based source guard prevent future publication, including accidentally force-added copies. This policy applies to current source and future exports; earlier commits, published release tags and existing release archives retain their historical contents.
