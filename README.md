@@ -10,6 +10,8 @@ Compatible native Plasma integration components are included and selected automa
 
 Bring a familiar right-click layout to your desktop, create documents directly from the New menu, and arrange your icons with clear View controls. Winix Desktop works with Plasma's Folder View and keeps file operations, permissions, conflict dialogs and Undo in KDE's hands.
 
+**[Download & install](#download-and-install)** · [Releases](https://github.com/Winix-Project/winix-desktop/releases)
+
 ## What you can do
 
 - **Use familiar desktop menus:** reach View, Sort by, Refresh, Paste, Undo, New and desktop settings from an organized right-click menu.
@@ -95,7 +97,42 @@ This PC opens the drive overview in an installed Winix Explorer. When Explorer i
 
 The supplied shortcuts offer **Hide** in place of deletion commands. Hide removes the selected shortcut file, leaving its target intact; removed shortcuts are not recreated at every login. Disabling Winix Desktop leaves existing desktop files and shortcuts on disk.
 
-## Enable or restore
+## Download and install
+
+**[Download 0.1.0 Beta](https://github.com/Winix-Project/winix-desktop/releases/tag/v0.1.0-beta)** · [Browse all releases](https://github.com/Winix-Project/winix-desktop/releases)
+
+Choose the package for your distribution below. The same files are listed under **Assets** on the release page.
+
+| Target | Package | Architecture |
+| --- | --- | --- |
+| Debian 13 and compatible Ubuntu KDE 25.04 or newer systems | [**DEB**](https://github.com/Winix-Project/winix-desktop/releases/download/v0.1.0-beta/winix-desktop_0.1.0.beta_amd64.deb) | amd64 |
+| Compatible Fedora KDE 41 or newer systems | [**RPM**](https://github.com/Winix-Project/winix-desktop/releases/download/v0.1.0-beta/winix-desktop-0.1.0-0.1.beta.x86_64.rpm) | x86_64 |
+
+One package per family includes the matching native Plasma adapters and selects them automatically. No compilation takes place on the user's machine. New native-library families are supplied through normal Winix Desktop updates.
+
+See [compatibility](docs/compatibility.md) and the [current Beta validation](docs/release-validation-20261128.md) for exact tested states and limits. This is a Plasma integration; other desktop environments are outside its scope.
+
+### Debian and Ubuntu — DEB
+
+These terminal commands require `curl` and save the installer in your current directory. APT resolves the package's system dependencies.
+
+```sh
+curl -fLO https://github.com/Winix-Project/winix-desktop/releases/download/v0.1.0-beta/winix-desktop_0.1.0.beta_amd64.deb
+sudo apt install ./winix-desktop_0.1.0.beta_amd64.deb
+```
+
+### Fedora — RPM
+
+Download the RPM and install it with DNF so its system dependencies are resolved:
+
+```sh
+curl -fLO https://github.com/Winix-Project/winix-desktop/releases/download/v0.1.0-beta/winix-desktop-0.1.0-0.1.beta.x86_64.rpm
+sudo dnf install ./winix-desktop-0.1.0-0.1.beta.x86_64.rpm
+```
+
+If you downloaded through your browser, open a terminal in the folder containing the package and run the matching install command above.
+
+### Enable or restore
 
 Open **Winix Desktop** from the applications menu, or run:
 
@@ -114,19 +151,6 @@ winix-desktop --disable
 ```
 
 Disable the integration before uninstalling the package. See [installation and restoration](docs/build-and-install.md) for package commands, user-local installations and recovery steps.
-
-## Linux availability
-
-**Download ready-to-install DEB and RPM packages from the [0.1.0 Beta release](https://github.com/Winix-Project/winix-desktop/releases/tag/v0.1.0-beta).**
-
-| Target | Package | Architecture |
-| --- | --- | --- |
-| Debian 13 and compatible Ubuntu KDE 25.04 or newer systems | [**DEB**](https://github.com/Winix-Project/winix-desktop/releases/download/v0.1.0-beta/winix-desktop_0.1.0.beta_amd64.deb) | amd64 |
-| Compatible Fedora KDE 41 or newer systems | [**RPM**](https://github.com/Winix-Project/winix-desktop/releases/download/v0.1.0-beta/winix-desktop-0.1.0-0.1.beta.x86_64.rpm) | x86_64 |
-
-One package per family includes the matching native Plasma adapters and selects them automatically. No compilation takes place on the user's machine. New native-library families are supplied through normal Winix Desktop updates.
-
-See [compatibility](docs/compatibility.md) and the [current Beta validation](docs/release-validation-20261128.md) for exact tested states and limits. This is a Plasma integration; other desktop environments are outside its scope.
 
 ## Build and contribute
 
