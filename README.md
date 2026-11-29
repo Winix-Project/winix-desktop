@@ -121,7 +121,7 @@ Disable the integration before uninstalling the package. See [installation and r
 
 | Target | Package | Architecture |
 | --- | --- | --- |
-| Debian 13 and compatible Ubuntu KDE 25.04 or newer systems | [**DEB**](https://github.com/Winix-Project/winix-desktop/releases/download/v0.1.0-beta/winix-desktop_0.1.0~beta_amd64.deb) | amd64 |
+| Debian 13 and compatible Ubuntu KDE 25.04 or newer systems | [**DEB**](https://github.com/Winix-Project/winix-desktop/releases/download/v0.1.0-beta/winix-desktop_0.1.0.beta_amd64.deb) | amd64 |
 | Compatible Fedora KDE 41 or newer systems | [**RPM**](https://github.com/Winix-Project/winix-desktop/releases/download/v0.1.0-beta/winix-desktop-0.1.0-0.1.beta.x86_64.rpm) | x86_64 |
 
 One package per family includes the matching native Plasma adapters and selects them automatically. No compilation takes place on the user's machine. New native-library families are supplied through normal Winix Desktop updates.

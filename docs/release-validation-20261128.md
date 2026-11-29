@@ -4,9 +4,11 @@ Recorded: 2026-11-28, Africa/Tunis. The release task completed these checks loca
 
 ## Accepted installers
 
+GitHub download filename: `winix-desktop_0.1.0.beta_amd64.deb`. The local validation artifact was named `winix-desktop_0.1.0~beta_amd64.deb`; the public attachment has identical bytes and SHA-256. Its internal Debian package version remains `0.1.0~beta`.
+
 | Package | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `winix-desktop_0.1.0~beta_amd64.deb` | 566496 | `adfa63ae7b0b45f371d560476247acb56a485e8782a924810b95befbed211d8e` |
+| `winix-desktop_0.1.0.beta_amd64.deb` | 566496 | `adfa63ae7b0b45f371d560476247acb56a485e8782a924810b95befbed211d8e` |
 | `winix-desktop-0.1.0-0.1.beta.x86_64.rpm` | 799755 | `0d02ad3efb18ef98e46ab6eb3c180546e2d936e03c6861a7506e27f21acbb9e6` |
 
 Both packages report **0.1.0 Beta**, use the **winix-desktop** public command and preserve the approved descriptions, JokanderX identity/contact and project URLs.
